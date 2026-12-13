@@ -1,0 +1,6 @@
+{
+  "name": "Chemistry XI Master Textbook & Lecture Companion",
+  "description": "Comprehensive conceptual lectures, exam-ready notes, vector diagrams, worked numericals, errata alerts, and full printable PDF edition for Grade XI Chemistry (Summative Theory).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

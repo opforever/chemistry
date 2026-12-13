@@ -1,0 +1,445 @@
+import { BookUnit } from '../../types/book';
+
+export const unit04: BookUnit = {
+  unitNumber: 4,
+  domain: 'Domain B · Quantitative & Physical Chemistry',
+  title: 'Stoichiometry',
+  subtitle: 'The Mole Concept, Avogadro’s Number, Molar Volume & Gas Density at STP, Solution Molarity, Limiting Reagents & Percentage Yield',
+  overview:
+    'Chemical equations are far more than qualitative recipes; they are exact conservation ledgers governing atoms, molecules, ions, masses, gas volumes, and dissolved solutions. In this chapter we build complete fluency with the central mole bridge, derive molar mass directly from gas density at STP and RTP, master multi-phase stoichiometric conversions (mass–mass, mass–volume, and titration molarity $M_1V_1/n_1 = M_2V_2/n_2$), expose limiting vs. excess reactants using the $n/\\text{coeff}$ test, and evaluate real industrial efficiency through theoretical, actual, and percentage yield—while correcting persistent calculation and unit errors printed in the textbook.',
+  slos: [
+    { code: 'C-11-B-50', statement: 'Express balanced chemical equations in terms of moles, representative particles, masses, and volumes of gases (at STP).', cognitive: 'A' },
+    { code: 'C-11-B-51', statement: 'Explain the concept of limiting reagents.', cognitive: 'U' },
+    { code: 'C-11-B-52', statement: 'Calculate the maximum amount of product and amount of any unreacted excess reagent.', cognitive: 'A' },
+    { code: 'C-11-B-53', statement: 'Calculate theoretical yield, actual yield, and percentage yield when given appropriate information.', cognitive: 'A' },
+    { code: 'C-11-B-54', statement: 'State the volume of one mole of a gas at STP.', cognitive: 'K' },
+    { code: 'C-11-B-55', statement: 'Use the volume of one mole of gas at STP to solve mole volume problem.', cognitive: 'K' },
+    { code: 'C-11-B-56', statement: 'Calculate the gram molecular mass of a gas from density measurements at STP.', cognitive: 'A' },
+    { code: 'C-11-B-57', statement: 'Derive measurements of mass, volume, and number of particles using moles.', cognitive: 'A' },
+    { code: 'C-11-B-58', statement: 'Calculate the quantities of reactants and products involved in a chemical reaction using stoichiometric principles (Some examples include calculations involving reacting masses, volumes of gasses, volumes, and concentrations of solutions, limiting reagent and excess reagent, percentage yield calculations).', cognitive: 'A' },
+  ],
+  excludedFormativeOrPba: [
+    'SLO C-11-B-59 (Importance of stoichiometry in the production and dosage of medicine & aspirin synthesis activity — Textbook Section 4.4) — Formative only in FBISE Assessment Framework; excluded from summative theory coverage.',
+    'SLO C-11-B-60 (Domain B Electrochemistry: Merits of photovoltaic cells and the photovoltaic principle) — Formative only in FBISE Assessment Framework; excluded from summative theory coverage.',
+  ],
+  sections: [
+    {
+      id: '4.1',
+      sectionCode: 'Section 4.1',
+      title: 'The Mole, Avogadro’s Constant, Molar Volume & Gas Density at STP',
+      sloRefs: ['C-11-B-54', 'C-11-B-55', 'C-11-B-56', 'C-11-B-57'],
+      blocks: [
+        {
+          type: 'lecture',
+          title: 'Why Chemists Count by Weighing—and Measure Gases by Volume',
+          paragraphs: [
+            'Imagine a bank teller trying to count ten million tiny coins one by one—impossible! Instead, the teller weighs a known batch of coins and divides by the mass of one standard batch. Chemists face the exact same problem because a single drop of water holds over $1.6 \\times 10^{21}$ molecules. Therefore, chemists invented a counting unit called the **mole ($\\text{mol}$)**: the SI amount of substance that contains exactly **$6.02214076 \\times 10^{23}$** (commonly rounded to **$6.022 \\times 10^{23}$**) elementary entities—whether atoms, molecules, ions, formula units, electrons, or even covalent bonds.',
+            'Why is $6.022 \\times 10^{23}$ such an awkward-looking number? Because it was chosen deliberately so that the mass of **$1\\text{ mol}$** of any particle in **grams** equals the numerical value of one particle’s relative mass in **atomic mass units ($\\text{u}$ or $\\text{amu}$)**! One $\\text{H}_2\\text{O}$ molecule weighs $18.015\\text{ u}$; therefore, $6.022 \\times 10^{23}$ water molecules weigh **$18.015\\text{ g}$**. That magical bridge makes the mole the universal hub of quantitative chemistry.',
+            'Even more remarkably, gases obey **Avogadro’s Law**: equal volumes of all ideal gases measured at the same temperature and pressure contain the exact same number of molecules—regardless of whether the molecule is tiny $\\text{H}_2$ ($M = 2.016\\text{ g mol}^{-1}$) or heavy $\\text{SO}_2$ ($M = 64.06\\text{ g mol}^{-1}$). Why? Because in a gas, molecules occupy less than $0.1\\%$ of the container volume; $99.9\\%$ of the space is empty! At classical **STP** ($0^\\circ\\text{C} = 273.15\\text{ K}$ and $1\\text{ atm} = 101.325\\text{ kPa}$), **$1\\text{ mol}$ of any gas occupies $22.414\\text{ dm}^3$** (often rounded to $22.4\\text{ dm}^3$ in exam MCQs). At **RTP** (Room Temperature and Pressure: $25^\\circ\\text{C} = 298\\text{ K}$ and $1\\text{ atm}$), $1\\text{ mol}$ occupies **$24.0\\text{ dm}^3$**.',
+            'This universal molar volume gives chemists a superpower: **measuring molar mass of an unknown gas simply by weighing $1\\text{ dm}^3$ of it (density $d$)**! Since density $d = \\text{mass}/\\text{volume}$ in $\\text{g dm}^{-3}$, one full mole ($22.414\\text{ dm}^3$ at STP) must have mass $M = d_{\\text{STP}} \\times 22.414\\text{ dm}^3\\text{ mol}^{-1}$. Heavier gas molecules make the gas denser at identical $T$ and $P$—which is why $\\text{He}$ balloons rise while $\\text{CO}_2$ sinks!',
+          ],
+          analogyTitle: 'The Grocery-Cart & Empty-Stadium Analogy',
+          analogyPoints: [
+            '**Molar Mass vs. Dozen Fruit:** A dozen grapes ($\\approx 60\\text{ g}$) and a dozen watermelons ($\\approx 48\\text{ kg}$) both have count $= 12$, yet wildly different masses. Likewise, $1\\text{ mol}$ of $\\text{H}_2$ ($2\\text{ g}$) and $1\\text{ mol}$ of $\\text{CO}_2$ ($44\\text{ g}$) hold the same $6.022 \\times 10^{23}$ molecules!',
+            '**Molar Volume ($22.414\\text{ dm}^3$) = Empty Stadium:** Put $1000$ ping-pong balls or $1000$ basketballs floating far apart inside an enormous stadium—each ball takes up practically zero space compared to the stadium walls, so both collections require the **same room size** ($22.414\\text{ dm}^3$ per mole at STP)!',
+            '**Distinguish Molecules from Total Atoms/Ions:** When counting particles in $0.25\\text{ mol}$ of $\\text{CH}_4$, there are $0.25 \\times N_A$ **molecules**, but each molecule holds $5$ atoms ($1\\text{ C} + 4\\text{ H}$), so total atoms $= 5 \\times 0.25 \\times N_A = 1.25\\,N_A$! Similarly, $1\\text{ mol}$ of $\\text{Na}_2\\text{SO}_4$ dissolves into **$3\\text{ mol}$ of ions** ($2\\text{ Na}^+ + 1\\text{ SO}_4^{2-}$).',
+          ],
+          keyTakeaways: [
+            'Always specify *which* particle you are counting: atoms, molecules, ions, formula units, or covalent bonds.',
+            'Read $T$ and $P$ conditions carefully in exams: **STP** ($0^\\circ\\text{C}, 1\\text{ atm}$) uses **$22.414\\text{ dm}^3\\text{ mol}^{-1}$** (or $22.4\\text{ dm}^3$), whereas **RTP** ($25^\\circ\\text{C}, 1\\text{ atm}$) uses **$24.0\\text{ dm}^3\\text{ mol}^{-1}$**.',
+          ],
+        },
+        {
+          type: 'diagram',
+          figureNo: 'Fig. 4.1',
+          diagramId: 'u4-mole-hub',
+          title: 'The Central Mole Conversion Wheel (Mass, Particles, Gas Volume & Solution Molarity)',
+          caption: 'All quantitative measurements—mass (g), number of representative particles (N), gas volume (dm³ at STP/RTP), and dissolved solution molarity (M × V)—interconvert exclusively through the central Mole hub (n).',
+        },
+        {
+          type: 'notebook',
+          title: 'Core Definitions, Mole Equations & Gas Density Formulas',
+          items: [
+            {
+              kind: 'definition',
+              term: 'Mole ($\\text{mol}$)',
+              text: 'The SI unit of amount of substance containing exactly $6.022 \\times 10^{23}$ elementary entities (Avogadro’s constant $N_A$). Its mass in grams equals the relative atomic, molecular, or formula mass of that species.',
+            },
+            {
+              kind: 'definition',
+              term: 'Molar Volume ($V_m$)',
+              text: 'The volume occupied by one mole of any ideal gas at specified temperature and pressure: $V_m = 22.414\\text{ dm}^3\\text{ mol}^{-1}$ at STP ($273.15\\text{ K}, 1\\text{ atm}$), and $V_m = 24.0\\text{ dm}^3\\text{ mol}^{-1}$ at RTP ($298\\text{ K}, 1\\text{ atm}$).',
+            },
+            {
+              kind: 'equation',
+              label: 'Master Mole Interconversion Equations',
+              latex: 'n = \\frac{m}{M} = \\frac{N}{N_A} = \\frac{V_{\\text{STP}}}{22.414\\text{ dm}^3\\text{ mol}^{-1}} = \\frac{V_{\\text{RTP}}}{24.0\\text{ dm}^3\\text{ mol}^{-1}}',
+              note: 'Convert $\\text{cm}^3$ to $\\text{dm}^3$ by dividing by $1000$ ($1\\text{ dm}^3 = 1\\text{ L} = 1000\\text{ cm}^3$); convert $\\text{kg}$ to $\\text{g}$ by multiplying by $1000$.',
+            },
+            {
+              kind: 'equation',
+              label: 'Gram Molecular Mass ($M$) from Gas Density ($d$) at STP',
+              latex: 'd_{\\text{STP}} = \\frac{M}{V_m} \\implies M = d_{\\text{STP}} \\times 22.414\\text{ dm}^3\\text{ mol}^{-1}',
+              note: 'Ensure gas density is in $\\text{g dm}^{-3}$ (note: $1\\text{ g dm}^{-3} = 1\\text{ g L}^{-1}$).',
+            },
+          ],
+        },
+        {
+          type: 'trap',
+          title: 'Textbook Errors & Exam Pitfalls Fixed in Section 4.1',
+          alerts: [
+            {
+              label: 'Page 3 Example 4.2 Fatal Unit Error ("32.032 amu")',
+              issue: 'Textbook calculates $22.4 \\times 1.43 = 32.032\\text{ g}$ and then writes: "Therefore, gram molecular mass of gas is 32.032 amu."',
+              correction: '**Gram molecular mass** is the mass of *1 mole* in grams, so its unit MUST be **$32.032\\text{ g mol}^{-1}$** (or $32.032\\text{ g}$ per mole), NEVER $\\text{amu}$! A single molecule weighs $32.032\\text{ amu}$, whereas $1\\text{ mole}$ ($6.022 \\times 10^{23}$ molecules) weighs $32.032\\text{ g}$. Note also that using $22.414$ gives $1.43 \\times 22.414 = 32.05\\text{ g mol}^{-1}$ (matching $\\text{O}_2$, $32.00\\text{ g mol}^{-1}$).',
+            },
+            {
+              label: 'Page 2 & Page 6 Avogadro Rounding Inconsistency',
+              issue: 'Textbook prints `6.023 × 10²³` on pp. 2, 4, 12, but `6.02 × 10²³` on pp. 6–7 and `6.022 × 10²³` on p. 14.',
+              correction: 'Under the 2019 SI redefinition, $N_A = 6.02214076 \\times 10^{23}\\text{ mol}^{-1}$, so **$6.022 \\times 10^{23}\\text{ mol}^{-1}$** is the standard 4-sig-fig value (never $6.023 \\times 10^{23}$, which was based on the obsolete oxygen scale!).',
+            },
+            {
+              label: 'Page 6 Sulfate Ion Charge Typography',
+              issue: 'Example 4.7 prints sulfate ion as `SO4^-2` (sign before magnitude) in part (b).',
+              correction: 'IUPAC notation always places magnitude *before* sign for ion charges: **$\\text{SO}_4^{2-}$**, **$\\text{Ca}^{2+}$**, **$\\text{Al}^{3+}$**.',
+            },
+          ],
+        },
+        {
+          type: 'worked-example',
+          title: 'Calculating Molar Mass from STP Density & Counting Sub-Particles',
+          problem: '(a) An unknown diatomic gas has a density of $1.25\\text{ g dm}^{-3}$ at STP. Calculate its gram molecular mass and identify the gas. (b) How many moles of **atoms** and total **number of atoms** are present in $0.25\\text{ mol}$ of $\\text{BH}_3$ (Model Paper Q15)?',
+          steps: [
+            '**Part (a):** At STP, $1\\text{ mol}$ of gas occupies $22.414\\text{ dm}^3$. Therefore, mass of $1\\text{ mol} = d \\times V_m = 1.25\\text{ g dm}^{-3} \\times 22.414\\text{ dm}^3\\text{ mol}^{-1} = 28.02\\text{ g mol}^{-1}$.',
+            'Among diatomic gases, $\\text{N}_2$ has molar mass $2 \\times 14.01 = 28.02\\text{ g mol}^{-1}$ (matching nitrogen gas; $\\text{CO}$ is also $28.01\\text{ g mol}^{-1}$).',
+            '**Part (b):** One molecule of $\\text{BH}_3$ contains $1\\text{ B} + 3\\text{ H} = 4\\text{ atoms}$. In $0.25\\text{ mol}$ of $\\text{BH}_3$, total moles of atoms $= 0.25 \\times 4 = 1.00\\text{ mol}$ of atoms.',
+            'Total number of atoms $= 1.00\\text{ mol} \\times 6.022 \\times 10^{23}\\text{ mol}^{-1} = 6.02 \\times 10^{23}\\text{ atoms}$. (Note: $0.25\\text{ mol}$ of $\\text{CH}_4$ would give $0.25 \\times 5 = 1.25\\,N_A$ atoms, whereas $\\text{H}_2\\text{O}$ gives $0.75\\,N_A$ and $\\text{He}$ gives $0.25\\,N_A$.)',
+          ],
+          answer: '(a) $28.02\\text{ g mol}^{-1}$ ($\\text{N}_2$); (b) $1.00\\text{ mol atoms} = 6.02 \\times 10^{23}\\text{ atoms}$.',
+        },
+      ],
+    },
+    {
+      id: '4.2',
+      sectionCode: 'Section 4.2',
+      title: 'Balanced Equations & Stoichiometry Across Masses, Gases & Solutions',
+      sloRefs: ['C-11-B-50', 'C-11-B-55', 'C-11-B-57', 'C-11-B-58'],
+      blocks: [
+        {
+          type: 'lecture',
+          title: 'Reading Equations in Four Dimensions & Navigating Solution Molarity',
+          paragraphs: [
+            'A balanced chemical equation such as $2\\text{H}_2(g) + \\text{O}_2(g) \\to 2\\text{H}_2\\text{O}(g)$ is NOT just a sentence saying hydrogen burns in oxygen. Quantitatively, it holds **four simultaneous truths**: (1) **Moles** ($2\\text{ mol }\\text{H}_2$ react with $1\\text{ mol }\\text{O}_2$ to give $2\\text{ mol }\\text{H}_2\\text{O}$); (2) **Particles** ($2\\,N_A$ molecules + $1\\,N_A$ molecules $\\to 2\\,N_A$ molecules); (3) **Mass** ($4.032\\text{ g} + 32.00\\text{ g} = 36.03\\text{ g}$—total mass is strictly conserved, even though total moles are *not*!); and (4) **Gas Volumes at constant $T, P$** ($2 \\times 22.414\\text{ dm}^3 + 1 \\times 22.414\\text{ dm}^3 \\to 2 \\times 22.414\\text{ dm}^3$ at STP).',
+            'Notice that conservation pitfall! **Total mass is always conserved** in a chemical reaction, and **total number of atoms of each element is conserved**, *not* the number of molecules or moles of gas! In $2\\text{H}_2(g) + \\text{O}_2(g) \\to 2\\text{H}_2\\text{O}(g)$, $3\\text{ moles}$ ($67.24\\text{ dm}^3$) of reactant gas shrink into $2\\text{ moles}$ ($44.83\\text{ dm}^3$) of steam at STP.',
+            'Real reactions often happen dissolved in water rather than as dry powders or pure gases. To weigh a dissolved solute without evaporating the water, we measure **solution volume ($V$)** and **Molarity ($M$)**: moles of solute per cubic decimeter ($\\text{dm}^3 = \\text{L}$) of solution, $M = n / V_{\\text{dm}^3}$. Hence $n = M \\times V_{\\text{dm}^3}$, or $n = (M \\times V_{\\text{cm}^3}) / 1000$.',
+            'When two reacting solutions $1$ and $2$ meet in stoichiometry $n_1 A + n_2 B \\to \\text{products}$, their reacting moles stay locked in the coefficient ratio $M_1 V_1 : M_2 V_2 = n_1 : n_2$, giving the lightning-fast titration equation **$\\frac{M_1 V_1}{n_1} = \\frac{M_2 V_2}{n_2}$**—and as long as $V_1$ and $V_2$ use the *same* unit (both $\\text{cm}^3$ or both $\\text{dm}^3$), the $1000$ conversion factors cancel automatically!',
+          ],
+          analogyTitle: 'Four Assumptions Behind Every Ideal Stoichiometric Calculation',
+          analogyPoints: [
+            '**1. Complete Conversion:** All reactants (or the entire limiting reactant) convert $100\\%$ into products with zero reversible equilibrium left behind.',
+            '**2. Zero Side Reactions:** No unwanted competing reactions consume reactants to form alternative by-products.',
+            '**3. Law of Conservation of Mass:** Every single atom present in the reactants reappears in the products—giving balanced integer/fractional coefficients.',
+            '**4. Pure & Uniform Reagents:** Reactants are assumed $100\\%$ pure unless percentage purity is explicitly stated.',
+          ],
+        },
+        {
+          type: 'diagram',
+          figureNo: 'Fig. 4.2',
+          diagramId: 'u4-stoich-bridge',
+          title: 'Four-Level Balanced Equation Matrix & Universal 3-Step Stoichiometric Bridge',
+          caption: 'Reading 2H₂(g) + O₂(g) → 2H₂O(g) simultaneously across moles, particles, conserved mass, and STP gas volumes, followed by the universal 3-step roadmap connecting any reactant A to any product B.',
+        },
+        {
+          type: 'notebook',
+          title: 'Solution Stoichiometry & Gas-Mass Conversion Rules',
+          items: [
+            {
+              kind: 'equation',
+              label: 'Molarity ($M$) & Moles in Solution',
+              latex: 'M = \\frac{n_{\\text{solute}}}{V_{\\text{solution (dm}^3\\text{)}}} = \\frac{m}{M_{\\text{molar}} \\times V_{\\text{dm}^3}}, \\qquad n = M \\times V_{\\text{dm}^3} = \\frac{M \\times V_{\\text{cm}^3}}{1000}',
+              note: 'Remember: molarity uses total volume of **solution** ($\\text{dm}^3$), not volume of pure solvent.',
+            },
+            {
+              kind: 'equation',
+              label: 'Two-Solution Stoichiometric Ratio ($a A + b B \\to \\text{products}$)',
+              latex: '\\frac{M_1 V_1}{n_1} = \\frac{M_2 V_2}{n_2}',
+              note: 'Here $n_1, n_2$ are the stoichiometric coefficients from the balanced equation. Notice $V_1$ and $V_2$ simply need matching units.',
+            },
+            {
+              kind: 'bullets',
+              heading: 'Volume-Volume Gas Shortcut (Avogadro’s Law at Fixed $T$ & $P$)',
+              points: [
+                'When **both reactants/products are gases** at identical $T$ and $P$, gas volumes stand directly in the **coefficient mole ratio**: for $\\text{C}_3\\text{H}_8(g) + 5\\text{O}_2(g) \\to 3\\text{CO}_2(g) + 4\\text{H}_2\\text{O}(g)$, burning $10\\text{ dm}^3$ of propane requires $50\\text{ dm}^3$ of $\\text{O}_2$ and yields $30\\text{ dm}^3$ of $\\text{CO}_2$.',
+                'Whenever mass and gas volume mix (e.g., $\\text{CaCO}_3(s) + 2\\text{HCl}(aq) \\to \\text{CaCl}_2(aq) + \\text{CO}_2(g) + \\text{H}_2\\text{O}(l)$), convert the solid or solution into **moles first**, apply the mole ratio, and multiply gas moles by $22.414\\text{ dm}^3$ (STP) or $24.0\\text{ dm}^3$ (RTP).',
+              ],
+            },
+          ],
+        },
+        {
+          type: 'trap',
+          title: 'Textbook Errors Fixed in Section 4.2 & End Exercises',
+          alerts: [
+            {
+              label: 'Page 4 Concept Assessment 4.2 Q3 Unbalanced Equation',
+              issue: 'Textbook writes: `Zn(s) + HCl(aq) → ZnCl₂(aq) + H₂(g)` without balancing H and Cl.',
+              correction: 'Balanced equation: **$\\text{Zn}(s) + 2\\text{HCl}(aq) \\to \\text{ZnCl}_2(aq) + \\text{H}_2(g)$**. Producing $100\\text{ cm}^3 = 0.100\\text{ dm}^3$ of $\\text{H}_2$ at STP gives $n(\\text{H}_2) = 0.100/22.414 = 4.46 \\times 10^{-3}\\text{ mol} \\implies m(\\text{Zn}) = 4.46 \\times 10^{-3} \\times 65.38 = 0.292\\text{ g}$.',
+            },
+            {
+              label: 'Page 13 Exercise MCQ 1(vi) Broken Numerical Options',
+              issue: 'Textbook asks: "How much volume of NH₃ gas produced when 3g H₂ react with excess of N₂ at STP?" and gives options `(a) 24 dm³ (b) 2.24 dm³ (c) 2.4 dm³ (d) 1.2 dm³`.',
+              correction: 'By $\\text{N}_2 + 3\\text{H}_2 \\to 2\\text{NH}_3$, $3\\text{ g H}_2 \\approx 1.5\\text{ mol H}_2 \\to 1.0\\text{ mol NH}_3 = \\mathbf{22.414\\text{ dm}^3}$ at STP (none of the 4 printed options match!). Had the question stated **$0.3\\text{ g H}_2$** ($0.15\\text{ mol}$), it would produce $0.10\\text{ mol NH}_3 = 2.24\\text{ dm}^3$ (option b).',
+            },
+            {
+              label: 'Page 14 Short Question 2(viii) False Premise',
+              issue: 'Textbook asks: "Why 2 moles of Na react with 1 mole of chlorine gas to produce 1 mole of NaCl?"',
+              correction: 'That premise violates conservation of atoms! Two moles of $\\text{Na}$ ($2\\text{ mol Na}$ atoms) react with $1\\text{ mol Cl}_2$ ($2\\text{ mol Cl}$ atoms) to produce **2 moles of $\\text{NaCl}$**, not 1 mole: $2\\text{Na}(s) + \\text{Cl}_2(g) \\to \\mathbf{2}\\,\\text{NaCl}(s)$.',
+            },
+          ],
+        },
+        {
+          type: 'worked-example',
+          title: 'Multi-Phase Solution & Gas Stoichiometry (Textbook + Model Paper Q9)',
+          problem: '(a) Find the number of moles present in $50.0\\text{ cm}^3$ of a $0.0800\\text{ mol dm}^{-3}$ solution of $\\text{Na}_2\\text{CO}_3$ (Model Paper MCQ 9). (b) What volume of $0.25\\text{ M LiOH}$ will completely neutralize $0.500\\text{ dm}^3$ of $0.25\\text{ M H}_2\\text{SO}_4$ (Concept Assessment 4.4 Q2)?',
+          steps: [
+            '**Part (a):** Convert volume from $\\text{cm}^3$ to $\\text{dm}^3$: $V = 50.0 / 1000 = 0.0500\\text{ dm}^3$.',
+            'Multiply by molarity: $n = M \\times V = 0.0800\\text{ mol dm}^{-3} \\times 0.0500\\text{ dm}^3 = 0.00400\\text{ moles}$ ($4.00 \\times 10^{-3}\\text{ mol}$).',
+            '**Part (b):** Write the balanced neutralization equation: $2\\text{LiOH}(aq) + \\text{H}_2\\text{SO}_4(aq) \\to \\text{Li}_2\\text{SO}_4(aq) + 2\\text{H}_2\\text{O}(l)$, so $n_1(\\text{LiOH}) = 2$ and $n_2(\\text{H}_2\\text{SO}_4) = 1$.',
+            'Apply $\\frac{M_1 V_1}{n_1} = \\frac{M_2 V_2}{n_2} \\implies \\frac{0.25 \\times V_1}{2} = \\frac{0.25 \\times 0.500}{1} \\implies V_1 = 2 \\times 0.500 = 1.00\\text{ dm}^3$.',
+          ],
+          answer: '(a) **$0.004\\text{ moles}$**; (b) **$1.00\\text{ dm}^3$** ($1000\\text{ cm}^3$) of $0.25\\text{ M LiOH}$.',
+        },
+      ],
+    },
+    {
+      id: '4.3',
+      sectionCode: 'Section 4.3',
+      title: 'Limiting Reactants, Excess Reactants Remaining & Percentage Yield',
+      sloRefs: ['C-11-B-51', 'C-11-B-52', 'C-11-B-53', 'C-11-B-58'],
+      blocks: [
+        {
+          type: 'lecture',
+          title: 'The Sandwich Bottleneck & Why Reality Rarely Matches 100% Theory',
+          paragraphs: [
+            'Suppose you work at a sandwich counter. Every sandwich requires **2 slices of bread + 1 slice of cheese**. If your kitchen holds **10 slices of bread** and **10 slices of cheese**, you cannot make 10 sandwiches—you run out of bread after **5 sandwiches**, leaving **5 slices of cheese untouched**! Notice a trap that fools careless students: bread was the bottleneck even though you started with equal numbers of both ingredients. In chemistry, the reactant that **gets consumed completely first** and thereby freezes product formation is the **limiting reactant (limiting reagent)**; any reactant left over after the reaction stops is the **excess reactant (non-limiting reagent)**.',
+            'How do you spot the limiting reactant fast and without mistakes? **Never compare raw masses in grams**, and **do not even compare raw moles alone** when stoichiometric coefficients differ! Instead, convert both reactants to moles, divide each reactant’s moles by its own stoichiometric coefficient ($n / \\text{coeff}$)—the **smallest value of $n / \\text{coeff}$** belongs to the **limiting reactant**. Once you know the limiting reactant, *ignore the initial moles of the excess reactant* when computing product yield; every product calculation MUST proceed strictly from the limiting reactant!',
+            'To find how much excess reactant remains unreacted: first compute how many moles of excess reactant were actually *consumed* by the limiting reactant using the balanced mole ratio, then subtract consumed moles from initial moles ($n_{\\text{left}} = n_{\\text{initial}} - n_{\\text{consumed}}$), and finally convert to grams if requested.',
+            'Even after using the limiting reactant correctly, a real chemist opening a Buchner funnel in the lab almost always collects **less** product than predicted on paper. The balanced equation’s calculated maximum is the **theoretical yield**; the dried, pure product actually weighed in the lab is the **actual (experimental) yield**. Why is actual yield less than theoretical yield? Because **(1)** side reactions divert reactants into unwanted by-products, **(2)** reversible reactions reach equilibrium before $100\\%$ completion, **(3)** volatile products escape or product remains dissolved in mother liquor, and **(4)** mechanical losses occur during filtration, crystallization, washing, and transfer. **Percentage yield $= (\\text{Actual Yield} / \\text{Theoretical Yield}) \\times 100\\%$** measures synthetic efficiency.',
+          ],
+          analogyTitle: 'The Golden n / Coeff Limiting-Reactant Rule',
+          analogyPoints: [
+            '**Rule:** For $a A + b B \\to c C$, calculate **$R_A = n_A / a$** and **$R_B = n_B / b$**. Whichever is **smaller** is the limiting reactant, and the maximum moles of product $C$ formed is simply **$c \\times R_{\\text{min}}$**!',
+            '**Mass Is Deceptive:** In $2\\text{H}_2 + \\text{O}_2 \\to 2\\text{H}_2\\text{O}$, mixing **$10\\text{ g H}_2$ ($5\\text{ mol}$)** and **$32\\text{ g O}_2$ ($1\\text{ mol}$)** gives $R_{\\text{H}_2} = 5/2 = 2.5$ vs. $R_{\\text{O}_2} = 1/1 = 1.0$. Even though $\\text{O}_2$ is more than $3\\times$ heavier in grams, $\\text{O}_2$ is the limiting reactant because $1.0 < 2.5$!',
+            '**Percentage Yield Check:** Can Percentage Yield ever legitimately exceed $100\\%$? Never for pure product—if a student measures $105\\%$, the solid is still **wet with solvent or contaminated with unreacted salts**!',
+          ],
+        },
+        {
+          type: 'diagram',
+          figureNo: 'Fig. 4.3',
+          diagramId: 'u4-limiting-yield',
+          title: 'Molecular Limiting Reactant Consumption & Percentage Yield Efficiency',
+          caption: 'Left: Starting with equal moles (4 H₂ + 4 O₂), H₂ runs out completely after forming 4 H₂O while 2 O₂ remain unreacted. Right: Comparison of Theoretical Yield (100%) vs. Actual Yield (75.5%) in the NH₄NO₃ + NaOH reaction.',
+        },
+        {
+          type: 'notebook',
+          title: 'Step-by-Step Limiting Reagent, Excess Mass & Yield Formulas',
+          items: [
+            {
+              kind: 'definition',
+              term: 'Limiting Reactant vs. Excess Reactant',
+              text: 'The limiting reactant is the reactant completely consumed in a chemical reaction, thus determining the maximum theoretical amount of product formed. The excess (non-limiting) reactant remains partially unreacted after the reaction ends.',
+            },
+            {
+              kind: 'definition',
+              term: 'Theoretical Yield vs. Actual Yield',
+              text: 'Theoretical yield is the maximum quantity of product predicted by stoichiometric calculation assuming 100% conversion of the limiting reactant. Actual yield is the quantity of pure product experimentally isolated and measured.',
+            },
+            {
+              kind: 'equation',
+              label: 'Limiting Reactant Test, Unreacted Excess & Percentage Yield',
+              latex: '\\text{Compare } \\frac{n_A}{a} \\text{ vs. } \\frac{n_B}{b}; \\quad n_{\\text{excess, left}} = n_{\\text{initial}} - n_{\\text{consumed}}; \\quad \\%\\text{ Yield} = \\frac{\\text{Actual Yield}}{\\text{Theoretical Yield}} \\times 100\\%',
+              note: 'Both Actual Yield and Theoretical Yield must be in the **same unit** (both grams or both moles).',
+            },
+          ],
+        },
+        {
+          type: 'trap',
+          title: 'Textbook Errors Fixed in Section 4.3 (Example 4.12 & Q13)',
+          alerts: [
+            {
+              label: 'Page 11 Example 4.12 Arithmetic Typo & Typographical Error',
+              issue: 'Textbook prints `"Moral mass of O₂ = 32g/mol"` and writes `"0.3125 mol of O₂ will give = (10/32) × 0.3125 = 0.208 mol of O₃"`.',
+              correction: 'The spelling is **Molar mass**, and the stoichiometry of $3\\text{O}_2 \\to 2\\text{O}_3$ uses the ratio **$\\frac{2}{3}$**, NOT $\\frac{10}{32}$! Thus $n(\\text{O}_3) = \\frac{2}{3} \\times 0.3125 = 0.2083\\text{ mol}$, whose mass is $0.2083 \\times 48 = 10.0\\text{ g}$ (mass is conserved because ozone only rearranges oxygen atoms!). The textbook plugged $\\frac{10}{32} \\times 0.3125 = 0.0977$ conceptually wrong even though it typed $0.208$.',
+            },
+            {
+              label: 'Page 15 Q13 Misleading CuS Roasting Wording',
+              issue: 'Textbook asks for mass of $\\text{SO}_2$ produced *"with 155g of Cu from the roasting of CuS"* using simplified `CuS + O₂ → Cu + SO₂`.',
+              correction: 'While $1\\text{ CuS} : 1\\text{ Cu} : 1\\text{ SO}_2$ lets $n(\\text{Cu}) = 155/63.55 = 2.44\\text{ mol} \\implies m(\\text{SO}_2) = 2.44 \\times 64.06 = 156.3\\text{ g}$, clarify that industrial roasting occurs in two steps ($2\\text{CuS} + 3\\text{O}_2 \\to 2\\text{CuO} + 2\\text{SO}_2$ or $\\text{Cu}_2\\text{S} + \\text{O}_2 \\to 2\\text{Cu} + \\text{SO}_2$).',
+            },
+          ],
+        },
+        {
+          type: 'worked-example',
+          title: 'Complete FBISE Limiting Reactant, Excess Mass, Gas Volume & % Yield Analysis (Model Paper Q65–68 + Section B Q1)',
+          problem: '**Case A (Model Paper Q65–68):** $1.0\\text{ g}$ of $\\text{NH}_4\\text{NO}_3$ ($M = 80.0\\text{ g mol}^{-1}$) is heated with $0.80\\text{ g}$ of $\\text{NaOH}$ ($M = 40.0\\text{ g mol}^{-1}$) via $\\text{NH}_4\\text{NO}_3 + \\text{NaOH} \\to \\text{NaNO}_3 + \\text{NH}_3 + \\text{H}_2\\text{O}$. Calculate: (1) limiting reactant, (2) max mass of $\\text{NaNO}_3$ ($M = 85.0$), (3) STP volume of $\\text{NH}_3$, and (4) % yield if $0.80\\text{ g NaNO}_3$ is obtained.\n**Case B (Model Paper Section B Q1):** $12.0\\text{ g Mg}$ reacts with $14.0\\text{ g HCl}$ via $\\text{Mg} + 2\\text{HCl} \\to \\text{MgCl}_2 + \\text{H}_2$. Identify the excess reactant, mass remaining, and max $\\text{H}_2$ volume at RTP ($24.0\\text{ dm}^3\\text{ mol}^{-1}$).',
+          steps: [
+            '**Case A Step 1:** $n(\\text{NH}_4\\text{NO}_3) = 1.0 / 80.0 = 0.0125\\text{ mol}$; $n(\\text{NaOH}) = 0.80 / 40.0 = 0.0200\\text{ mol}$. Since ratio is $1:1$ and $0.0125 < 0.0200$, **$\\text{NH}_4\\text{NO}_3$ is limiting** (fewer moles).',
+            '**Case A Step 2–3:** From $0.0125\\text{ mol NH}_4\\text{NO}_3$, $n(\\text{NaNO}_3) = 0.0125\\text{ mol} \\implies m = 0.0125 \\times 85.0 = 1.0625 \\approx \\mathbf{1.06\\text{ g}}$. Also $n(\\text{NH}_3) = 0.0125\\text{ mol} \\implies V_{\\text{STP}} = 0.0125 \\times 22.4 = \\mathbf{0.28\\text{ dm}^3}$.',
+            '**Case A Step 4:** $\\%\\text{ yield} = (0.80 / 1.0625) \\times 100 = \\mathbf{75.3\\%}$ (Model Paper rounds $0.80/1.06 \\times 100 = \\mathbf{75.5\\%}$).',
+            '**Case B Step 1:** $n(\\text{Mg}) = 12.0 / 24.3 = 0.494\\text{ mol}$ (or $12.0/24 = 0.500\\text{ mol}$); $n(\\text{HCl}) = 14.0 / 36.46 = 0.384\\text{ mol}$ (or $14.0/36.5 = 0.3836\\text{ mol}$). Divide by coefficients: $R_{\\text{Mg}} = 0.494/1 = 0.494$ vs. $R_{\\text{HCl}} = 0.384/2 = 0.192$. Thus **$\\text{HCl}$ is limiting** and **$\\text{Mg}$ is in excess**!',
+            '**Case B Step 2:** $0.384\\text{ mol HCl}$ consumes $0.384/2 = 0.192\\text{ mol Mg}$ ($4.66\\text{ g}$), leaving $12.0 - 4.66 = 7.34\\text{ g Mg}$ unreacted, and produces $0.192\\text{ mol H}_2 \\implies V_{\\text{RTP}} = 0.192 \\times 24.0 = \\mathbf{4.60\\text{ dm}^3}$ (or $4.30\\text{ dm}^3$ at STP).',
+          ],
+          answer: '**Case A:** Limiting = $\\text{NH}_4\\text{NO}_3$, max $\\text{NaNO}_3 = 1.06\\text{ g}$, $V(\\text{NH}_3) = 0.28\\text{ dm}^3$, Yield $= 75.5\\%$. **Case B:** Excess = $\\text{Mg}$ ($7.34\\text{ g}$ left), max $\\text{H}_2$ at RTP $= 4.60\\text{ dm}^3$.',
+        },
+      ],
+    },
+  ],
+  masterSummary: {
+    title: 'Master Summary · Unit 4 Quantitative Stoichiometry Reference Table',
+    headers: ['Concept / Quantity', 'Defining Equation', 'Standard Constants & Units', 'Critical Exam Check'],
+    rows: [
+      ['Mole – Mass Bridge', '$n = m / M$', '$M$ in $\\text{g mol}^{-1}$', 'Gram molecular mass has unit $\\text{g mol}^{-1}$, NEVER $\\text{amu}$.'],
+      ['Mole – Particle Bridge', '$N = n \\times N_A$', '$N_A = 6.022 \\times 10^{23}\\text{ mol}^{-1}$', 'Multiply by atomicity/ion count when asked for total atoms or ions.'],
+      ['Molar Volume at STP / RTP', '$V = n \\times V_m$', 'STP: $22.414\\text{ dm}^3\\text{ mol}^{-1}$; RTP: $24.0\\text{ dm}^3\\text{ mol}^{-1}$', 'Verify STP ($0^\\circ\\text{C}$) vs. RTP ($25^\\circ\\text{C}$) and convert $\\text{cm}^3 \\div 1000$.'],
+      ['Gas Density to Molar Mass', '$M = d_{\\text{STP}} \\times 22.414$', '$d_{\\text{STP}}$ in $\\text{g dm}^{-3}$ ($\\text{g L}^{-1}$)', 'At equal $T, P$, denser gases have higher molar mass $M$.'],
+      ['Solution Stoichiometry', '$n = M \\times V_{\\text{dm}^3};\\; \\frac{M_1V_1}{n_1} = \\frac{M_2V_2}{n_2}$', '$M$ in $\\text{mol dm}^{-3}$', 'In $\\frac{M_1V_1}{n_1} = \\frac{M_2V_2}{n_2}$, $n_1,n_2$ are equation coefficients.'],
+      ['Limiting & Excess Reactant', 'Minimum of $n_i / \\text{coeff}_i$', '$n_{\\text{left}} = n_{\\text{init}} - n_{\\text{used}}$', 'Never pick limiting reactant from raw grams or unscaled moles alone.'],
+      ['Percentage Yield', '$\\%\\text{Yield} = \\frac{\\text{Actual}}{\\text{Theoretical}} \\times 100$', 'Dimensionless percentage ($\\le 100\\%$)', 'Use limiting reactant for Theoretical; match units of Actual & Theoretical.'],
+    ],
+  },
+  quiz: [
+    {
+      id: 'u4-q1',
+      question: 'What volume will be occupied by $2.0\\text{ moles}$ of oxygen gas ($\\text{O}_2$) at STP ($0^\\circ\\text{C}, 1\\text{ atm}$)? *(FBISE Model Paper Q10)*',
+      options: ['$11.2\\text{ dm}^3$', '$22.4\\text{ dm}^3$', '$44.8\\text{ dm}^3$', '$2.24\\text{ dm}^3$'],
+      correctIndex: 2,
+      explanation: 'At STP, $1\\text{ mol}$ of any ideal gas occupies $22.414\\text{ dm}^3$ ($\\approx 22.4\\text{ dm}^3$). Therefore $2.0\\text{ mol}$ occupies $2 \\times 22.4 = 44.8\\text{ dm}^3$.',
+    },
+    {
+      id: 'u4-q2',
+      question: 'How many moles of $\\text{Na}_2\\text{CO}_3$ are present in $50\\text{ cm}^3$ of a $0.0800\\text{ mol dm}^{-3}$ aqueous solution? *(FBISE Model Paper Q9)*',
+      options: ['$4\\text{ moles}$', '$0.4\\text{ moles}$', '$0.004\\text{ moles}$', '$0.04\\text{ moles}$'],
+      correctIndex: 2,
+      explanation: '$V = 50\\text{ cm}^3 = 0.050\\text{ dm}^3$. Moles $n = M \\times V = 0.0800\\text{ mol dm}^{-3} \\times 0.050\\text{ dm}^3 = 0.0040\\text{ mol}$.',
+    },
+    {
+      id: 'u4-q3',
+      question: 'There are $6.02 \\times 10^{23}$ **atoms** in $0.25\\text{ mol}$ of which species? *(FBISE Model Paper Q15)*',
+      options: ['$\\text{He}$', '$\\text{H}_2\\text{O}$', '$\\text{BH}_3$', '$\\text{CH}_4$'],
+      correctIndex: 2,
+      explanation: '$6.02 \\times 10^{23}$ atoms $= 1.0\\text{ mol atoms}$. In $0.25\\text{ mol}$ of molecules, we need $1.0 / 0.25 = 4$ atoms per molecule. $\\text{BH}_3$ ($1\\text{ B} + 3\\text{ H} = 4$) matches; $\\text{He}$ gives $0.25\\text{ mol}$, $\\text{H}_2\\text{O}$ gives $0.75\\text{ mol}$, and $\\text{CH}_4$ gives $1.25\\text{ mol}$.',
+    },
+    {
+      id: 'u4-q4',
+      question: 'An organic gas has a density of $1.96\\text{ g dm}^{-3}$ at STP. What is its approximate gram molecular mass?',
+      options: ['$11.4\\text{ g mol}^{-1}$', '$22.4\\text{ g mol}^{-1}$', '$43.9\\text{ g mol}^{-1}$', '$64.0\\text{ g mol}^{-1}$'],
+      correctIndex: 2,
+      explanation: '$M = d_{\\text{STP}} \\times V_m = 1.96\\text{ g dm}^{-3} \\times 22.414\\text{ dm}^3\\text{ mol}^{-1} = 43.93\\text{ g mol}^{-1}$ (consistent with $\\text{CO}_2$ or $\\text{C}_3\\text{H}_8$, $M \\approx 44\\text{ g mol}^{-1}$). Notice the proper unit is $\\text{g mol}^{-1}$, not $\\text{amu}$.',
+    },
+    {
+      id: 'u4-q5',
+      question: 'In $1.0\\text{ g NH}_4\\text{NO}_3$ ($M = 80.0$) + $0.8\\text{ g NaOH}$ ($M = 40.0$) $\\to \\text{NaNO}_3 + \\text{NH}_3 + \\text{H}_2\\text{O}$, which reagent is limiting and why? *(FBISE Model Paper Q65)*',
+      options: [
+        '$\\text{NaOH}$, because it has a lower mass in grams',
+        '$\\text{NaOH}$, because it has fewer moles compared to $\\text{NH}_4\\text{NO}_3$',
+        '$\\text{NH}_4\\text{NO}_3$, because it has fewer moles compared to $\\text{NaOH}$',
+        '$\\text{NH}_4\\text{NO}_3$, because it has a higher molar mass',
+      ],
+      correctIndex: 2,
+      explanation: '$n(\\text{NH}_4\\text{NO}_3) = 1.0/80.0 = 0.0125\\text{ mol}$, while $n(\\text{NaOH}) = 0.8/40.0 = 0.0200\\text{ mol}$. In a $1:1$ stoichiometric reaction, $\\text{NH}_4\\text{NO}_3$ has fewer moles ($0.0125 < 0.0200$) and runs out first.',
+    },
+    {
+      id: 'u4-q6',
+      question: 'For the same reaction ($0.0125\\text{ mol NH}_4\\text{NO}_3 + 0.020\\text{ mol NaOH}$), what volume of $\\text{NH}_3$ gas is produced at STP, and what is the % yield if $0.80\\text{ g NaNO}_3$ ($M = 85.0$) is isolated? *(FBISE Model Paper Q67–68)*',
+      options: ['$0.28\\text{ dm}^3$ and $75.5\\%$', '$1.12\\text{ dm}^3$ and $85.0\\%$', '$0.28\\text{ dm}^3$ and $50.0\\%$', '$2.24\\text{ dm}^3$ and $100\\%$'],
+      correctIndex: 0,
+      explanation: 'From $0.0125\\text{ mol}$ limiting $\\text{NH}_4\\text{NO}_3$: $V(\\text{NH}_3) = 0.0125 \\times 22.4 = 0.28\\text{ dm}^3$, and theoretical $m(\\text{NaNO}_3) = 0.0125 \\times 85.0 = 1.06\\text{ g}$, giving $\\%\\text{ yield} = (0.80 / 1.06) \\times 100 = 75.5\\%$.',
+    },
+    {
+      id: 'u4-q7',
+      question: 'Which sample produces the largest number of moles of $\\text{H}_2$ gas when reacted with excess $\\text{HCl}$? *(Textbook Ex 1(i))*',
+      options: ['$0.25\\text{ mol Ca}$', '$0.25\\text{ mol Al}$', '$0.25\\text{ mol Zn}$', '$0.25\\text{ mol Na}$'],
+      correctIndex: 1,
+      explanation: '$\\text{Al}$ has oxidation state $+3$: $2\\text{Al} + 6\\text{HCl} \\to 2\\text{AlCl}_3 + 3\\text{H}_2$, so $1\\text{ mol Al} \\to 1.5\\text{ mol H}_2$ ($0.25 \\times 1.5 = 0.375\\text{ mol}$). Both $\\text{Ca}$ and $\\text{Zn}$ give $0.25\\text{ mol H}_2$, while $\\text{Na}$ gives $0.125\\text{ mol H}_2$.',
+    },
+    {
+      id: 'u4-q8',
+      question: 'When equal volumes of $\\text{SO}_2(g)$ and $\\text{O}_2(g)$ react completely according to $2\\text{SO}_2(g) + \\text{O}_2(g) \\to 2\\text{SO}_3(g)$ at constant $T$ and $P$, which gas remains in excess? *(Textbook Ex 1(vii))*',
+      options: ['$\\text{SO}_2$', '$\\text{O}_2$', 'Both gases are completely consumed', 'Reaction does not proceed'],
+      correctIndex: 1,
+      explanation: 'By Avogadro’s Law, equal volumes mean equal moles ($V_{\\text{SO}_2} = V_{\\text{O}_2} = V$). Consuming $V$ of $\\text{SO}_2$ uses only $0.5\\,V$ of $\\text{O}_2$, leaving $0.5\\,V$ of $\\text{O}_2$ unreacted.',
+    },
+    {
+      id: 'u4-q9',
+      question: 'In $2\\text{X} + 3\\text{Y} \\to 1\\text{Z}$, when $12\\text{ moles}$ of $\\text{Y}$ react with excess $\\text{X}$ and experimentally give $3\\text{ moles}$ of $\\text{Z}$, what is the percentage yield? *(Textbook Ex 1(x))*',
+      options: ['$25\\%$', '$33.33\\%$', '$66.7\\%$', '$75\\%$'],
+      correctIndex: 3,
+      explanation: 'Since $3\\text{ mol Y} \\to 1\\text{ mol Z}$, $12\\text{ mol Y}$ theoretically yield $12/3 = 4\\text{ mol Z}$. Actual yield $= 3\\text{ mol}$, so $\\%\\text{ yield} = (3/4) \\times 100 = 75\\%$.',
+    },
+    {
+      id: 'u4-q10',
+      question: 'How many $\\text{Na}^+$ ions are produced when $0.2\\text{ moles}$ of $\\text{Na}_2\\text{SO}_4$ dissolve and ionize completely in water? *(Textbook Ex 1(v))*',
+      options: ['$2.4 \\times 10^{22}$', '$2.4 \\times 10^{23}$', '$1.204 \\times 10^{23}$', '$0.12 \\times 10^{23}$'],
+      correctIndex: 1,
+      explanation: '$\\text{Na}_2\\text{SO}_4 \\to 2\\text{Na}^+ + \\text{SO}_4^{2-}$. Thus $0.2\\text{ mol Na}_2\\text{SO}_4$ produces $2 \\times 0.2 = 0.4\\text{ mol Na}^+$ ions $= 0.4 \\times 6.022 \\times 10^{23} \\approx 2.41 \\times 10^{23}$ ions.',
+    },
+  ],
+  examQuestions: [
+    {
+      type: 'SRQ',
+      marks: 4,
+      question: '(a) $12.0\\text{ g}$ of magnesium reacts with $14.0\\text{ g}$ of hydrochloric acid via $\\text{Mg}(s) + 2\\text{HCl}(aq) \\to \\text{MgCl}_2(aq) + \\text{H}_2(g)$. Identify the excess reactant with justification. (b) Calculate the maximum volume of $\\text{H}_2$ gas produced at RTP ($V_m = 24.0\\text{ dm}^3\\text{ mol}^{-1}$). *(FBISE Model Paper Section B Q1)*',
+      modelAnswer: [
+        '1. Moles of reactants: $n(\\text{Mg}) = \\frac{12.0\\text{ g}}{24.3\\text{ g mol}^{-1}} = 0.494\\text{ mol}$; $n(\\text{HCl}) = \\frac{14.0\\text{ g}}{36.46\\text{ g mol}^{-1}} = 0.384\\text{ mol}$.',
+        '2. Limiting/excess test: $1\\text{ mol Mg}$ needs $2\\text{ mol HCl}$, so $0.494\\text{ mol Mg}$ would require $0.988\\text{ mol HCl}$. Since only $0.384\\text{ mol HCl}$ is available ($n/\\text{coeff}: 0.192 < 0.494$), **$\\text{HCl}$ is limiting** and **$\\text{Mg}$ is in excess** ($0.302\\text{ mol} = 7.34\\text{ g Mg}$ left unreacted).',
+        '3. Moles of $\\text{H}_2$ from limiting $\\text{HCl}$: $n(\\text{H}_2) = \\frac{1}{2} n(\\text{HCl}) = 0.192\\text{ mol}$.',
+        '4. Maximum volume at RTP: $V(\\text{H}_2) = 0.192\\text{ mol} \\times 24.0\\text{ dm}^3\\text{ mol}^{-1} = \\mathbf{4.61\\text{ dm}^3}$ ($4.60\\text{ dm}^3$ using $24.0, 36.5$).',
+      ],
+    },
+    {
+      type: 'SRQ',
+      marks: 4,
+      question: 'Explain why: (a) $49\\text{ g}$ each of $\\text{H}_2\\text{SO}_4$ and $\\text{H}_3\\text{PO}_4$ contain the same number of molecules ($0.5\\,N_A$) yet different total numbers of atoms; (b) different gases of different masses occupy the same volume ($22.414\\text{ dm}^3$) per mole at STP.',
+      modelAnswer: [
+        '1. Both $\\text{H}_2\\text{SO}_4$ ($2+32+64 = 98\\text{ g mol}^{-1}$) and $\\text{H}_3\\text{PO}_4$ ($3+31+64 = 98\\text{ g mol}^{-1}$) have identical molar mass $98\\text{ g mol}^{-1}$. Therefore $49\\text{ g}$ of each equals $0.50\\text{ mol} = 3.01 \\times 10^{23}$ molecules.',
+        '2. However, each $\\text{H}_2\\text{SO}_4$ molecule holds **7 atoms** ($3.5\\,N_A$ atoms in $49\\text{ g}$), whereas each $\\text{H}_3\\text{PO}_4$ molecule holds **8 atoms** ($4.0\\,N_A$ atoms in $49\\text{ g}$).',
+        '3. In gases at STP, molecules sit at huge intermolecular distances compared to their tiny individual diameters ($\\approx 99.9\\%$ empty space). Thus volume depends on the **number of particles** ($n$) and temperature/pressure—not molecular size or mass.',
+        '4. Since $1\\text{ mol}$ of every gas holds $6.022 \\times 10^{23}$ particles at $273.15\\text{ K}$ and $1\\text{ atm}$, all ideal gases occupy $22.414\\text{ dm}^3\\text{ mol}^{-1}$ regardless of molar mass.',
+      ],
+    },
+    {
+      type: 'SRQ',
+      marks: 4,
+      question: 'A gaseous hydrocarbon oxide sample has density $1.964\\text{ g dm}^{-3}$ at STP. (a) Derive and calculate its gram molecular mass from STP density. (b) Calculate the mass in grams of $250\\text{ cm}^3$ of $0.50\\text{ mol dm}^{-3}$ $\\text{CaCl}_2$ ($M = 111.0\\text{ g mol}^{-1}$) and the total moles of ions it produces in water.',
+      modelAnswer: [
+        '1. **From gas density:** Since $V_m = 22.414\\text{ dm}^3\\text{ mol}^{-1}$ at STP, $M = d_{\\text{STP}} \\times V_m = 1.964\\text{ g dm}^{-3} \\times 22.414\\text{ dm}^3\\text{ mol}^{-1} = \\mathbf{44.02\\text{ g mol}^{-1}}$ (note correct unit $\\text{g mol}^{-1}$, not $\\text{amu}$).',
+        '2. **Solution moles & mass:** $V = 250\\text{ cm}^3 = 0.250\\text{ dm}^3$; $n(\\text{CaCl}_2) = 0.50 \\times 0.250 = 0.125\\text{ mol}$.',
+        '3. Mass of $\\text{CaCl}_2 = 0.125\\text{ mol} \\times 111.0\\text{ g mol}^{-1} = \\mathbf{13.88\\text{ g}}$.',
+        '4. Total ions: $\\text{CaCl}_2(s) \\to \\text{Ca}^{2+}(aq) + 2\\text{Cl}^-(aq)$ yields $3\\text{ ions}$ per formula unit, so $n_{\\text{ions}} = 3 \\times 0.125 = \\mathbf{0.375\\text{ mol ions}}$ ($2.26 \\times 10^{23}$ ions).',
+      ],
+    },
+    {
+      type: 'ERQ',
+      marks: 6,
+      question: '(a) Explain why actual experimental yield is almost always smaller than theoretical stoichiometric yield. (b) In the Solvay synthesis $\\text{NaCl} + \\text{H}_2\\text{O} + \\text{CO}_2 + \\text{NH}_3 \\to \\text{NaHCO}_3 + \\text{NH}_4\\text{Cl}$ (with $\\text{NaCl}$ and $\\text{H}_2\\text{O}$ in excess), $20.0\\text{ g}$ of $\\text{NH}_3$ ($M = 17.0\\text{ g mol}^{-1}$) reacts with $30.0\\text{ g}$ of $\\text{CO}_2$ ($M = 44.0\\text{ g mol}^{-1}$) to produce $40.0\\text{ g}$ of baking soda ($\\text{NaHCO}_3, M = 84.0\\text{ g mol}^{-1}$). Determine the limiting reactant, unreacted mass of the excess reactant, theoretical yield of $\\text{NaHCO}_3$, and percentage yield. *(Textbook Concept Assessment 4.6 Q2)*',
+      modelAnswer: [
+        '**Part (a) Reasons Actual Yield < Theoretical Yield (2 marks):** (i) Incomplete / reversible equilibrium conversion; (ii) Competing side reactions yielding unwanted by-products; (iii) Mechanical product losses during filtration, washing, drying, and vessel transfer; (iv) Impure starting materials.',
+        '**Part (b) Step 1 — Moles & Limiting Reactant (1 mark):** $n(\\text{NH}_3) = 20.0 / 17.0 = 1.176\\text{ mol}$; $n(\\text{CO}_2) = 30.0 / 44.0 = 0.682\\text{ mol}$. Since stoichiometry is $1:1$, **$\\text{CO}_2$ is the limiting reactant** ($0.682 < 1.176$).',
+        '**Step 2 — Excess $\\text{NH}_3$ Remaining (1 mark):** $0.682\\text{ mol CO}_2$ consumes $0.682\\text{ mol NH}_3$, leaving $1.176 - 0.682 = 0.494\\text{ mol NH}_3$ unreacted, i.e., $0.494 \\times 17.0 = \\mathbf{8.40\\text{ g NH}_3}$ remaining.',
+        '**Step 3 — Theoretical & Percentage Yield (2 marks):** $0.682\\text{ mol CO}_2$ yields $0.682\\text{ mol NaHCO}_3 \\implies \\text{Theoretical yield} = 0.682 \\times 84.0 = \\mathbf{57.29\\text{ g}}$.',
+        '$\\text{Percentage yield} = \\frac{40.0\\text{ g}}{57.29\\text{ g}} \\times 100\\% = \\mathbf{69.8\\%}$.',
+      ],
+    },
+  ],
+  indexTerms: [
+    { term: 'Avogadro’s constant ($N_A = 6.022 \\times 10^{23}$)', sectionId: '4.1' },
+    { term: 'Avogadro’s Law (equal gas volumes)', sectionId: '4.1' },
+    { term: 'Mole ($\\text{mol}$) & central conversion hub', sectionId: '4.1' },
+    { term: 'Molar volume ($22.414\\text{ dm}^3$ at STP; $24.0\\text{ dm}^3$ at RTP)', sectionId: '4.1' },
+    { term: 'Gas density & molar mass ($M = d_{\\text{STP}} \\times 22.414$)', sectionId: '4.1' },
+    { term: 'Balanced equation (4-level reading)', sectionId: '4.2' },
+    { term: 'Molarity ($M = n/V_{\\text{dm}^3}$) & solution ratio ($M_1V_1/n_1 = M_2V_2/n_2$)', sectionId: '4.2' },
+    { term: 'Limiting reactant ($n/\\text{coeff}$ rule)', sectionId: '4.3' },
+    { term: 'Excess (non-limiting) reactant remaining', sectionId: '4.3' },
+    { term: 'Theoretical, actual & percentage yield', sectionId: '4.3' },
+  ],
+};

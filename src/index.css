@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --paper-canvas: #f8f7f3;
+    --paper-surface: #ffffff;
+    --ink-primary: #141821;
+    --ink-secondary: #475569;
+    --rule-hairline: #e2dfd7;
+    --accent-lapis: #1e3a8a;
+    --accent-amber: #92400e;
+    --accent-crimson: #991b1b;
+    --accent-forest: #166534;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--paper-canvas);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  code, pre, .font-mono-data {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.notebook-ruled {
+  background-color: #ffffff;
+  background-image: linear-gradient(to bottom, transparent 96%, rgba(30, 58, 138, 0.055) 97%);
+  background-size: 100% 1.85rem;
+}
+
+/* Pedagogical Mode Filters */
+.mode-lecture .block-notebook {
+  display: none;
+}
+
+.mode-notes .block-lecture {
+  display: none;
+}
+
+/* Chemical equation & arrow formatting */
+.chem-eq-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  margin: 0.6rem 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.chem-arrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0.35rem;
+  vertical-align: middle;
+  line-height: 1.1;
+}
+
+.chem-arrow-cond {
+  font-size: 0.72rem;
+  color: #1e3a8a;
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.chem-arrow-line {
+  position: relative;
+  height: 1.5px;
+  min-width: 44px;
+  width: 100%;
+  background: #0f172a;
+  margin: 3px 0;
+}
+
+.chem-arrow-line::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -3.5px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid #0f172a;
+}
+
+.katex-display {
+  max-width: 100%;
+  margin: 0.65rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex-mathml {
+  max-width: 1px !important;
+  contain: layout style !important;
+}
+
+/* A4 Printable Sheet Sizing */
+@layer components {
+  .a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    background-color: #ffffff;
+    color: #141821;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    page-break-after: always;
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    gap: 0 !important;
+  }
+
+  .a4-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    border: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

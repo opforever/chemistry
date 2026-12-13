@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemistry Lecture: 7.2 Rate Law &amp; Order of Reaction — Dec 12, 2026</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+
+      /* Lecture Mode */
+      --lec-bg: #fffbeb;
+      --lec-border: #d97706;
+      --lec-title: #92400e;
+
+      /* Notebook Mode */
+      --note-bg: #ffffff;
+      --note-border: #2563eb;
+      --note-title: #1e3a8a;
+      --note-soft: #eff6ff;
+
+      /* Typo / Trap */
+      --trap-bg: #fef2f2;
+      --trap-border: #dc2626;
+      --trap-title: #991b1b;
+
+      /* Solved / Key Rules */
+      --ex-bg: #f0fdf4;
+      --ex-border: #16a34a;
+      --ex-title: #166534;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
+      color: #f8fafc;
+      padding: 2.2rem 1.25rem 1.8rem;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .hero-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .date-pill {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: #bfdbfe;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.7rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 840px;
+      font-size: 1rem;
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .toolbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .mode-buttons {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Main */
+    main {
+      max-width: 1060px;
+      margin: 1.5rem auto 3.5rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .legend-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+    .legend-item {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      border-left: 5px solid;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .legend-lec { border-color: var(--lec-border); background: var(--lec-bg); }
+    .legend-note { border-color: var(--note-border); background: var(--note-soft); }
+    .legend-trap { border-color: var(--trap-border); background: var(--trap-bg); }
+
+    section.topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      scroll-margin-top: 76px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+    section.topic-card h2 {
+      margin: 0 0 1.1rem;
+      font-size: 1.45rem;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+    h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 1.12rem;
+      color: #1e293b;
+    }
+
+    /* Boxes */
+    .box {
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+      border-left: 6px solid;
+    }
+    .box-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      margin-bottom: 0.65rem;
+    }
+    .lecture-box {
+      background: var(--lec-bg);
+      border-color: var(--lec-border);
+    }
+    .lecture-box .box-badge {
+      background: #fde68a;
+      color: var(--lec-title);
+    }
+    .notebook-box {
+      background: var(--note-bg);
+      border: 1px solid #bfdbfe;
+      border-left: 6px solid var(--note-border);
+      background-image: linear-gradient(to bottom, transparent 96%, rgba(191, 219, 254, 0.35) 97%);
+      background-size: 100% 1.85rem;
+    }
+    .notebook-box .box-badge {
+      background: #dbeafe;
+      color: var(--note-title);
+    }
+    .trap-box {
+      background: var(--trap-bg);
+      border: 1px solid #fecaca;
+      border-left: 6px solid var(--trap-border);
+    }
+    .trap-box .box-badge {
+      background: #fee2e2;
+      color: var(--trap-title);
+    }
+
+    /* Pure HTML/CSS Equations (Guaranteed Never to Break!) */
+    .chem-eq {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.6rem 0;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .rate-law {
+      display: inline-block;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .rxn-arrow {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 0.35rem;
+      vertical-align: middle;
+      line-height: 1.15;
+    }
+    .rxn-arrow .cond-top {
+      font-size: 0.76rem;
+      font-family: 'Segoe UI', sans-serif;
+      color: #1d4ed8;
+      font-weight: 700;
+      padding: 0 6px;
+    }
+    .rxn-arrow .arrow-line {
+      position: relative;
+      height: 2px;
+      min-width: 52px;
+      width: 100%;
+      background: #0f172a;
+      margin: 3px 0;
+    }
+    .rxn-arrow .arrow-line::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -4px;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid #0f172a;
+    }
+    .frac-sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      font-weight: 800;
+    }
+
+    /* Visuals */
+    .visual-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-caption {
+      font-size: 0.86rem;
+      color: #475569;
+      margin-top: 0.55rem;
+      font-weight: 600;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.91rem;
+    }
+    table.comp-table th, table.comp-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.72rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.comp-table th {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    table.comp-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-q h4 { margin: 0 0 0.65rem; font-size: 1rem; }
+    .quiz-opts { display: grid; gap: 0.45rem; }
+    .quiz-btn {
+      text-align: left;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+    .quiz-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .quiz-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+    .quiz-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+    .quiz-feedback {
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: #dcfce7; color: #166534; }
+    .quiz-feedback.no { background: #fee2e2; color: #991b1b; }
+
+    /* Mode Filters */
+    body.only-notes .lecture-box { display: none; }
+    body.only-lecture .notebook-box { display: none; }
+
+    ul, ol { margin: 0.4rem 0 0.65rem 1.25rem; padding: 0; }
+    li { margin-bottom: 0.35rem; }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="date-pill">📅 Saturday, December 12, 2026 &bull; FBISE Chemistry Lecture</div>
+    <h1>Chapter 7 (7.2 &amp; 7.2.1): Rate Law, Rate Constant &amp; Order of Reaction</h1>
+    <p>Every equation rendered cleanly in native HTML (zero broken LaTeX!): Rate Constant (<em>k</em>) rules, why Order of Reaction is strictly experimental, and all <strong>6 Types of Order</strong>—Zero, First, Second, Third, Fractional, and Pseudo-First Order!</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <nav class="nav-links" aria-label="Lecture Sections">
+      <a href="#sec-7-2">7.2 Rate Law &amp; k</a>
+      <a href="#sec-7-2-1">7.2.1 Order Rules</a>
+      <a href="#sec-types-1">Zero, 1st &amp; 2nd Order</a>
+      <a href="#sec-types-2">3rd, Fractional &amp; Pseudo</a>
+      <a href="#sec-master-table">Master Comparison</a>
+      <a href="#sec-quiz">Mini-Quiz</a>
+    </nav>
+    <div class="mode-buttons">
+      <button class="mode-btn active" onclick="setMode('all', this)">Show Both</button>
+      <button class="mode-btn" onclick="setMode('lecture', this)">🎙️ Lecture Only</button>
+      <button class="mode-btn" onclick="setMode('notes', this)">📝 Notes Only</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- LEGEND -->
+  <div class="legend-banner">
+    <div class="legend-item legend-lec">
+      <strong>🎙️ Teacher's Lecture:</strong> Real analogies (group projects, crowded barbershops, ocean drops) so Kinetics makes total sense. <strong>(Don't copy!)</strong>
+    </div>
+    <div class="legend-item legend-note">
+      <strong>📝 Exam Notebook:</strong> Exact definitions, rate laws, and every textbook example cleanly formatted for FBISE papers.
+    </div>
+    <div class="legend-item legend-trap">
+      <strong>⚠️ Typo &amp; Trap Alerts:</strong> Why balanced coefficients &ne; order, blurred O<sub>3</sub>/fractional print fixes, and <em>k</em> temperature rules!
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 7.2 RATE LAW & RATE CONSTANT (k) -->
+  <!-- =================================================================== -->
+  <section class="topic-card" id="sec-7-2">
+    <span class="section-tag">Section 7.2 &bull; Page 147</span>
+    <h2>Rate Law &amp; Rate Constant (<em>k</em>)</h2>
+
+    <div class="box lecture-box">
+      <div class="box-badge">🎙️ Teacher's Lecture &bull; Understand First</div>
+      <p>How fast does a chemical reaction happen? That speed is the <strong>Rate of Reaction</strong> (how fast reactant concentration drops, or product concentration grows, at a specific instant).</p>
+      <p>Think of <strong>[A]</strong> (concentration) like adding more workers, and the <strong>Rate Constant (<em>k</em>)</strong> like each worker's natural skill level at that temperature:</p>
+      <ul>
+        <li>If you set every reactant concentration to exactly <strong>1 M</strong> (unity), then <strong>1<sup>x</sup> = 1</strong>, so <strong>Rate = <em>k</em></strong>! That gives the exact definition of Rate Constant!</li>
+        <li><strong>🚨 HUGE MCQ TRAP about <em>k</em>:</strong> What happens to the rate constant <em>k</em> if you double the concentration of A, or wait 10 minutes? <strong>NOTHING!</strong> <em>k</em> is <strong>INDEPENDENT of concentration and time!</strong> What is the ONLY thing on this page that changes the value of <em>k</em>? <strong>TEMPERATURE!</strong> (Heat speeds up the molecules, so <em>k</em> jumps up!)</li>
+      </ul>
+    </div>
+
+    <div class="box notebook-box">
+      <div class="box-badge">📝 What Goes in Your Notebook (Exam Material)</div>
+      <ul>
+        <li><strong>Rate of Reaction:</strong> The instantaneous change in concentration of a reactant or product at a given time.</li>
+        <li><strong>Rate Law (Rate Equation):</strong> An expression showing how the reaction rate is related to the molar concentration of reactants, each raised to an experimentally determined power.
+          <div class="chem-eq">
+            <span>A</span>
+            <span class="rxn-arrow"><span class="arrow-line"></span></span>
+            <span>Product &nbsp;&nbsp;&rArr;&nbsp;&nbsp; Rate &prop; [A]<sup>x</sup> &nbsp;&nbsp;&rArr;&nbsp;&nbsp; <span class="rate-law">Rate = k [A]<sup>x</sup></span></span>
+          </div>
+        </li>
+        <li><strong>Rate Constant (<em>k</em>):</strong> The proportionality constant in the rate law. Defined as <strong>the rate of reaction when the molar concentration of each reactant is unity (1 M)</strong>.</li>
+        <li><strong>Properties of Rate Constant (<em>k</em>):</strong>
+          <ul>
+            <li>Each reaction has its own specific rate constant.</li>
+            <li>It is <strong>independent of concentration and time</strong>.</li>
+            <li>Its value <strong>changes with temperature</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 7.2.1 ORDER OF REACTION & WHY COEFFICIENTS DON'T MATCH -->
+  <!-- =================================================================== -->
+  <section class="topic-card" id="sec-7-2-1">
+    <span class="section-tag">Section 7.2.1 &bull; Pages 147–148</span>
+    <h2>Order of Reaction &amp; The "Group Project" Secret</h2>
+
+    <div class="box lecture-box">
+      <div class="box-badge">🎙️ Teacher's Lecture &bull; Understand First</div>
+      <p>Imagine a 4-student college group project! All 4 names are written on the cover page (the balanced chemical equation). But inside the dorm room, <strong>ONLY 1 student</strong> is actually doing the hard slow typing (the <strong>Rate-Determining Step</strong>), while the other 3 students are sleeping! If you want to finish faster, adding more sleeping students does nothing—only the slow working step controls the speed!</p>
+      <p>That is why you can <strong>NEVER</strong> look at a balanced equation like <code>2 NO<sub>2</sub> + O<sub>3</sub> &rarr; N<sub>2</sub>O<sub>5</sub> + O<sub>2</sub></code> and assume the exponent on NO<sub>2</sub> is 2! In the lab, experiments show <code>Rate = k [NO<sub>2</sub>]<sup>1</sup> [O<sub>3</sub>]<sup>1</sup></code>! The coefficient is <strong>2</strong>, yet the order w.r.t. NO<sub>2</sub> is <strong>1</strong>!</p>
+      <ul>
+        <li><strong>Individual Order:</strong> The exponent on one specific reactant (<em>x</em> w.r.t. A; <em>y</em> w.r.t. B).</li>
+        <li><strong>Overall Order:</strong> Add all the exponents in the rate law together (<strong>x + y</strong>).</li>
+        <li><strong>Can Order be weird numbers?</strong> YES! It can be a <strong>whole number</strong> (1, 2, 3), <strong>zero</strong> (0), or even a <strong>fraction</strong> (1.5)!</li>
+      </ul>
+    </div>
+
+    <!-- VISUAL SVG: HOW ORDER AFFECTS RATE WHEN CONCENTRATION DOUBLES -->
+    <div class="visual-card">
+      <svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rate vs Concentration Graphs for Zero, First, and Second Order">
+        <rect x="6" y="6" width="808" height="213" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="410" y="29" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">Visualizing Order: What Happens to Rate If You DOUBLE Concentration [A]?</text>
+
+        <!-- Zero Order -->
+        <rect x="22" y="46" width="246" height="160" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+        <text x="145" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Zero Order: Rate = k [A]⁰</text>
+        <line x1="60" y1="158" x2="230" y2="158" stroke="#0f172a" stroke-width="2"/>
+        <line x1="60" y1="158" x2="60" y2="82" stroke="#0f172a" stroke-width="2"/>
+        <line x1="60" y1="115" x2="220" y2="115" stroke="#dc2626" stroke-width="3"/>
+        <text x="46" y="92" font-size="9.5" font-weight="700">Rate</text>
+        <text x="216" y="172" font-size="9.5" font-weight="700">[A]</text>
+        <text x="145" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">2&times; [A] &rArr; NO CHANGE (1&times; Rate)</text>
+
+        <!-- First Order -->
+        <rect x="287" y="46" width="246" height="160" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="410" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">First Order: Rate = k [A]¹</text>
+        <line x1="325" y1="158" x2="495" y2="158" stroke="#0f172a" stroke-width="2"/>
+        <line x1="325" y1="158" x2="325" y2="82" stroke="#0f172a" stroke-width="2"/>
+        <line x1="325" y1="158" x2="480" y2="86" stroke="#2563eb" stroke-width="3"/>
+        <text x="311" y="92" font-size="9.5" font-weight="700">Rate</text>
+        <text x="481" y="172" font-size="9.5" font-weight="700">[A]</text>
+        <text x="410" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">2&times; [A] &rArr; DOUBLES (2&times; Rate)</text>
+
+        <!-- Second Order -->
+        <rect x="552" y="46" width="246" height="160" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="675" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Second Order: Rate = k [A]²</text>
+        <line x1="590" y1="158" x2="760" y2="158" stroke="#0f172a" stroke-width="2"/>
+        <line x1="590" y1="158" x2="590" y2="82" stroke="#0f172a" stroke-width="2"/>
+        <path d="M 590 158 Q 660 154 745 84" fill="none" stroke="#16a34a" stroke-width="3"/>
+        <text x="576" y="92" font-size="9.5" font-weight="700">Rate</text>
+        <text x="746" y="172" font-size="9.5" font-weight="700">[A]</text>
+        <text x="675" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">2&times; [A] &rArr; QUADRUPLES (4&times; Rate)</text>
+      </svg>
+    </div>
+
+    <div class="box notebook-box">
+      <div class="box-badge">📝 What Goes in Your Notebook (Exam Material)</div>
+      <ul>
+        <li><strong>Order of Reaction (Two Textbook Definitions):</strong>
+          <ol>
+            <li><em>Mechanism definition:</em> The number of molecules of reactants participating in the <strong>rate-determining step</strong>.</li>
+            <li><em>Rate-law definition:</em> The <strong>sum of all the exponents</strong> to which the molar concentration terms in the rate equation are raised.</li>
+          </ol>
+        </li>
+        <li>For general reaction &nbsp;<code>aA + bB &rarr; cC + dD</code>, &nbsp;<span class="rate-law">Rate = k [A]<sup>x</sup> [B]<sup>y</sup></span>
+          <ul>
+            <li>Order w.r.t. A = <strong>x</strong>; Order w.r.t. B = <strong>y</strong>; Overall Order = <strong>x + y</strong>.</li>
+            <li><strong>Important Rule:</strong> Exponents <em>x</em> and <em>y</em> may or may not equal <em>a</em> and <em>b</em>. Order <strong>cannot be predicted from the balanced equation</strong>; it is determined <strong>only by experiment</strong>.</li>
+            <li>Order may be a <strong>whole number, zero, or a fraction</strong>, and helps determine the reaction mechanism.</li>
+          </ul>
+        </li>
+        <li><em>Proof Example:</em> &nbsp;<code>2 NO<sub>2</sub> + O<sub>3</sub> &rarr; N<sub>2</sub>O<sub>5</sub> + O<sub>2</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [NO<sub>2</sub>] [O<sub>3</sub>]</span> (Order w.r.t. NO<sub>2</sub> = <strong>1</strong>, even though balanced coefficient = <strong>2</strong>!).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TYPES OF ORDER (ZERO, FIRST, SECOND) -->
+  <!-- =================================================================== -->
+  <section class="topic-card" id="sec-types-1">
+    <span class="section-tag">Types (a), (b), (c) &bull; Pages 148–149</span>
+    <h2>Zero, First &amp; Second Order Reactions</h2>
+
+    <div class="box lecture-box">
+      <div class="box-badge">🎙️ Teacher's Lecture &bull; Understand First</div>
+      <p><strong>a) Why is NH<sub>3</sub> on Hot Tungsten a ZERO-ORDER Reaction?</strong><br>
+      Imagine a tiny 2-chair barbershop with 50 customers waiting outside! If 50 more people join the line outside (100 waiting), will haircuts finish any faster? <strong>NO!</strong> Because the 2 chairs are already 100% full! In the exact same way, heated tungsten metal has a tiny surface area completely packed with ammonia (NH<sub>3</sub>) molecules—adding more NH<sub>3</sub> gas can't land on the metal, so the rate stays completely independent of [NH<sub>3</sub>] until it runs down to zero! (Same thing happens when <strong>enzymes</strong> get 100% saturated, or when <strong>H<sub>2</sub> + Cl<sub>2</sub></strong> react in <strong>sunlight</strong>—light intensity controls the speed, not concentration!).</p>
+      <p><strong>b) First Order &amp; c) Second Order:</strong><br>
+      Notice how tricky balanced equations can be: <code>2 N<sub>2</sub>O<sub>5</sub></code> has a 2 in front, yet it's <strong>First Order</strong> (<code>Rate = k[N<sub>2</sub>O<sub>5</sub>]</code>)! Meanwhile, <code>2 NO<sub>2</sub> &rarr; 2 NO + O<sub>2</sub></code> actually IS <strong>Second Order</strong> (<code>Rate = k[NO<sub>2</sub>]<sup>2</sup></code>)!</p>
+    </div>
+
+    <div class="box notebook-box">
+      <div class="box-badge">📝 What Goes in Your Notebook (Types a, b, c)</div>
+
+      <p><strong>(a) Zero Order Reaction:</strong> A reaction whose rate is <strong>independent of the concentration of reactant molecules</strong> (<code>Rate = k [A]<sup>0</sup></code>).</p>
+      <ul>
+        <li><strong>Example (i):</strong> Decomposition of ammonia on heated tungsten (concentration decreases continuously until zero):
+          <div class="chem-eq">
+            <span>2 NH<sub>3(g)</sub></span>
+            <span class="rxn-arrow"><span class="cond-top">Heated W</span><span class="arrow-line"></span></span>
+            <span>N<sub>2(g)</sub> + 3 H<sub>2(g)</sub> &nbsp;&nbsp;&rArr;&nbsp;&nbsp; <span class="rate-law">Rate = k [NH<sub>3</sub>]<sup>0</sup></span></span>
+          </div>
+        </li>
+        <li><strong>Example (ii):</strong> Combination of <strong>H<sub>2</sub> and Cl<sub>2</sub></strong> in presence of <strong>sunlight</strong>.</li>
+        <li><strong>Example (iii):</strong> Reactions catalyzed by <strong>enzymes</strong> (at saturation).</li>
+      </ul>
+
+      <p><strong>(b) First Order Reactions:</strong> Rate is directly proportional to the first power of the concentration of a single reactant (<code>Rate &prop; [A]<sup>1</sup></code>).</p>
+      <ul>
+        <li><strong>(i) Thermal decomposition of N<sub>2</sub>O<sub>5</sub>:</strong><br>
+          <code>2 N<sub>2</sub>O<sub>5(g)</sub> &rarr; 2 N<sub>2</sub>O<sub>4(g)</sub> + O<sub>2(g)</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [N<sub>2</sub>O<sub>5</sub>]</span> &nbsp;(Order = <strong>1</strong>)</li>
+        <li><strong>(ii) Decomposition of ammonium nitrite in aqueous solution:</strong><br>
+          <code>NH<sub>4</sub>NO<sub>2</sub> &rarr; N<sub>2</sub> + 2 H<sub>2</sub>O</code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [NH<sub>4</sub>NO<sub>2</sub>]</span> &nbsp;(Order = <strong>1</strong>)</li>
+      </ul>
+
+      <p><strong>(c) Second Order Reactions:</strong> Sum of exponents in the rate equation is <strong>two</strong> (<code>Rate &prop; [A]<sup>2</sup></code> or <code>Rate &prop; [A]<sup>1</sup>[B]<sup>1</sup></code>).</p>
+      <ul>
+        <li><strong>(i) Decomposition of nitrogen dioxide:</strong><br>
+          <code>2 NO<sub>2(g)</sub> &rarr; 2 NO<sub>(g)</sub> + O<sub>2(g)</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [NO<sub>2</sub>]<sup>2</sup></span> &nbsp;(Order = <strong>2</strong>)</li>
+        <li><strong>(ii)</strong> <code>NO<sub>(g)</sub> + O<sub>3(g)</sub> &rarr; NO<sub>2(g)</sub> + O<sub>2(g)</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [NO] [O<sub>3</sub>]</span> &nbsp;(Order = 1 + 1 = <strong>2</strong>)</li>
+        <li><strong>(iii)</strong> <code>2 NO<sub>2(g)</sub> + O<sub>3(g)</sub> &rarr; N<sub>2</sub>O<sub>5(g)</sub> + O<sub>2(g)</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [NO<sub>2</sub>] [O<sub>3</sub>]</span> &nbsp;(Order = 1 + 1 = <strong>2</strong>)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TYPES OF ORDER (THIRD, FRACTIONAL, PSEUDO FIRST) -->
+  <!-- =================================================================== -->
+  <section class="topic-card" id="sec-types-2">
+    <span class="section-tag">Types (d), (e), (f) &bull; Pages 149–150</span>
+    <h2>Third, Fractional &amp; Pseudo-First Order Reactions</h2>
+
+    <div class="box lecture-box">
+      <div class="box-badge">🎙️ Teacher's Lecture &bull; Understand First</div>
+      <p><strong>d) Third Order — Look at the Ferric Chloride Trap:</strong><br>
+      Look at <code>2 FeCl<sub>3</sub> + 6 KI</code>! A beginner adds $2 + 6 = 8$ and guesses 8th order! <strong>NO!</strong> In the lab, the slow rate-determining step uses only 1 FeCl<sub>3</sub> and 2 KI, so <code>Rate = k [FeCl<sub>3</sub>]<sup>1</sup> [KI]<sup>2</sup></code> &rarr; <strong>Order = 1 + 2 = 3!</strong></p>
+      <p><strong>e) How Can Order Be a FRACTION (1.5)?</strong><br>
+      In <code>H<sub>2</sub> + Br<sub>2</sub> &rarr; 2 HBr</code>, the Br<sub>2</sub> molecule splits in <strong>HALF</strong> into two Br radicals during the slow chain-reaction mechanism! Taking a square root means raising to the power <strong>1/2 (0.5)</strong>! So <code>1 + 0.5 = 1.5</code>!</p>
+      <p><strong>f) Pseudo First Order ("Fake" First Order!):</strong><br>
+      <em>"Pseudo"</em> means <strong>FAKE</strong>! Look at hydrolysis of tert-butyl bromide: <code>(CH<sub>3</sub>)<sub>3</sub>C–Br + H<sub>2</sub>O<sub>(Excess)</sub></code>. Two molecules are reacting (bimolecular!), so it looks Second Order—<strong>HOWEVER</strong>, water is the solvent in massive ocean-sized excess! Using up 1 tiny drop of water out of an ocean leaves <strong>[H<sub>2</sub>O] basically 100% CONSTANT</strong>! Since a constant times <em>k</em> is just a new constant, water drops out of the rate law: <code>Rate = k [(CH<sub>3</sub>)<sub>3</sub>C–Br]</code>—acting like a First Order reaction!</p>
+    </div>
+
+    <!-- VISUAL SVG: ZERO ORDER VS PSEUDO FIRST ORDER -->
+    <div class="visual-card">
+      <svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero order surface saturation vs Pseudo first order excess solvent">
+        <!-- Left: Zero Order Tungsten -->
+        <rect x="6" y="6" width="394" height="193" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+        <text x="203" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">Why NH₃ on Tungsten is ZERO ORDER</text>
+        <rect x="44" y="138" width="318" height="22" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="203" y="153" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Heated Tungsten Catalyst (100% FULL!)</text>
+        <!-- Packed NH3 on surface -->
+        <circle cx="80" cy="124" r="12" fill="#2563eb"/><text x="80" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">NH₃</text>
+        <circle cx="122" cy="124" r="12" fill="#2563eb"/><text x="122" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">NH₃</text>
+        <circle cx="164" cy="124" r="12" fill="#2563eb"/><text x="164" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">NH₃</text>
+        <circle cx="206" cy="124" r="12" fill="#2563eb"/><text x="206" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">NH₃</text>
+        <circle cx="248" cy="124" r="12" fill="#2563eb"/><text x="248" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">NH₃</text>
+        <circle cx="290" cy="124" r="12" fill="#2563eb"/><text x="290" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">NH₃</text>
+        <circle cx="332" cy="124" r="12" fill="#2563eb"/><text x="332" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">NH₃</text>
+        <!-- Extra floating NH3 unable to bind -->
+        <circle cx="140" cy="74" r="12" fill="#93c5fd" stroke="#2563eb"/><text x="140" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">NH₃</text>
+        <circle cx="260" cy="74" r="12" fill="#93c5fd" stroke="#2563eb"/><text x="260" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">NH₃</text>
+        <text x="203" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Extra gas molecules can't land &rarr; Adding more doesn't speed it up!</text>
+        <text x="203" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Rate = k [NH₃]⁰ = k (Constant!)</text>
+
+        <!-- Right: Pseudo First Order -->
+        <rect x="418" y="6" width="396" height="193" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="616" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Why Excess H₂O Gives PSEUDO-FIRST ORDER</text>
+        <!-- Ocean of H2O -->
+        <rect x="444" y="48" width="344" height="106" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="492" y="72" font-size="11" font-weight="700" fill="#1d4ed8">H₂O</text>
+        <text x="560" y="68" font-size="11" font-weight="700" fill="#1d4ed8">H₂O</text>
+        <text x="675" y="68" font-size="11" font-weight="700" fill="#1d4ed8">H₂O</text>
+        <text x="738" y="76" font-size="11" font-weight="700" fill="#1d4ed8">H₂O</text>
+        <text x="485" y="138" font-size="11" font-weight="700" fill="#1d4ed8">H₂O</text>
+        <text x="678" y="140" font-size="11" font-weight="700" fill="#1d4ed8">H₂O</text>
+        <text x="742" y="132" font-size="11" font-weight="700" fill="#1d4ed8">H₂O</text>
+        <!-- Single R-Br -->
+        <rect x="556" y="84" width="120" height="36" rx="18" fill="#dc2626"/>
+        <text x="616" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">(CH₃)₃C–Br</text>
+        <text x="616" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">[H₂O] is in huge EXCESS (remains constant!)</text>
+        <text x="616" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Bimolecular, yet Rate = k [(CH₃)₃C–Br] (Order = 1!)</text>
+      </svg>
+    </div>
+
+    <div class="box notebook-box">
+      <div class="box-badge">📝 What Goes in Your Notebook (Types d, e, f)</div>
+
+      <p><strong>(d) Third Order Reactions:</strong> Sum of exponents in the rate equation is <strong>three</strong> (<code>[A]<sup>3</sup></code>, <code>[A]<sup>2</sup>[B]<sup>1</sup></code>, or <code>[A]<sup>1</sup>[B]<sup>1</sup>[C]<sup>1</sup></code>).</p>
+      <ul>
+        <li><strong>(i) Oxidation of NO by O<sub>2</sub>:</strong><br>
+          <code>2 NO<sub>(g)</sub> + O<sub>2(g)</sub> &rarr; 2 NO<sub>2(g)</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [NO]<sup>2</sup> [O<sub>2</sub>]</span> &nbsp;(Order = 2 + 1 = <strong>3</strong>)</li>
+        <li><strong>(ii)</strong> <code>2 FeCl<sub>3(aq)</sub> + 6 KI<sub>(aq)</sub> &rarr; 2 FeI<sub>2(aq)</sub> + 6 KCl<sub>(aq)</sub> + I<sub>2(s)</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [FeCl<sub>3</sub>] [KI]<sup>2</sup></span> &nbsp;(Order = 1 + 2 = <strong>3</strong>)</li>
+      </ul>
+
+      <p><strong>(e) Fractional Order Reactions:</strong> Sum of exponents in the rate equation is a <strong>fraction</strong>.</p>
+      <ul>
+        <li><strong>(i)</strong> <code>H<sub>2(g)</sub> + Br<sub>2(g)</sub> &rarr; 2 HBr<sub>(g)</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [H<sub>2</sub>] [Br<sub>2</sub>]<span class="frac-sup">1/2</span></span> &nbsp;(Order = 1 + 0.5 = <strong>1.5</strong>)</li>
+        <li><strong>(ii)</strong> <code>CHCl<sub>3(l)</sub> + Cl<sub>2(g)</sub> &rarr; CCl<sub>4(l)</sub> + HCl<sub>(g)</sub></code> &nbsp;&rArr;&nbsp; <span class="rate-law">Rate = k [CHCl<sub>3</sub>] [Cl<sub>2</sub>]<span class="frac-sup">1/2</span></span> &nbsp;(Order = 1 + 0.5 = <strong>1.5</strong>)</li>
+      </ul>
+
+      <p><strong>(f) Pseudo First Order Reaction:</strong> A <strong>bimolecular</strong> reaction in which the <strong>solvent is in excess</strong> so its concentration remains constant and does not take part in the rate-determining step.</p>
+      <div class="chem-eq">
+        <span>(CH<sub>3</sub>)<sub>3</sub>C–Br<sub>(l)</sub> + H<sub>2</sub>O<sub>(Excess)</sub></span>
+        <span class="rxn-arrow"><span class="arrow-line"></span></span>
+        <span>(CH<sub>3</sub>)<sub>3</sub>C–OH<sub>(l)</sub> + HBr<sub>(l)</sub></span>
+      </div>
+      <p style="text-align:center; margin-top:-0.2rem;"><span class="rate-law">Rate = k [(CH<sub>3</sub>)<sub>3</sub>C–Br]</span> &nbsp;(Order = <strong>1</strong>)</p>
+    </div>
+
+    <div class="box trap-box">
+      <div class="box-badge">⚠️ Textbook Scan &amp; Print Quirks (Pages 148–150)</div>
+      <ul>
+        <li><strong>Smudged Formula (Page 149, 2nd order ii):</strong> <code>NO + O<sub>3</sub></code> looks smudged like <code>O<sub>4</sub></code> in the scan—it is definitely <strong>O<sub>3(g)</sub></strong> (look at the rate law right underneath: <code>k [NO] [O<sub>3</sub>]</code>!).</li>
+        <li><strong>Repeated Equation:</strong> The book prints <code>2 NO<sub>2</sub> + O<sub>3</sub> &rarr; N<sub>2</sub>O<sub>5</sub> + O<sub>2</sub></code> twice (Page 148 and Page 149 2nd order iii).</li>
+        <li><strong>Blurry Exponents (Page 150):</strong> In both fractional order reactions, the tiny exponent on <code>[Br<sub>2</sub>]</code> and <code>[Cl<sub>2</sub>]</code> is <strong>1/2</strong> (0.5). Also Page 149 prints a double word <em>"is is called"</em> under 3rd order.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- MASTER QUICK-REFERENCE TABLE -->
+  <!-- =================================================================== -->
+  <section class="topic-card" id="sec-master-table">
+    <span class="section-tag">Exam Cheat Sheet</span>
+    <h2>All 6 Reaction Orders &amp; Textbook Examples at a Glance</h2>
+    <div class="table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr><th>Order</th><th>Textbook Reaction</th><th>Experimental Rate Law</th><th>Order Calculation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Zero (0)</strong></td><td>2 NH<sub>3(g)</sub> &rarr; N<sub>2</sub> + 3 H<sub>2</sub> (heated W); H<sub>2</sub>+Cl<sub>2</sub> (sunlight); Enzymes</td><td><code>Rate = k [NH<sub>3</sub>]<sup>0</sup></code></td><td>0</td></tr>
+          <tr><td><strong>First (1)</strong></td><td>2 N<sub>2</sub>O<sub>5</sub> &rarr; 2 N<sub>2</sub>O<sub>4</sub> + O<sub>2</sub> &bull; NH<sub>4</sub>NO<sub>2</sub> &rarr; N<sub>2</sub> + 2 H<sub>2</sub>O</td><td><code>Rate = k [N<sub>2</sub>O<sub>5</sub>]</code> &bull; <code>k [NH<sub>4</sub>NO<sub>2</sub>]</code></td><td>1</td></tr>
+          <tr><td><strong>Second (2)</strong></td><td>2 NO<sub>2</sub> &rarr; 2 NO + O<sub>2</sub> &bull; NO + O<sub>3</sub> &bull; 2 NO<sub>2</sub> + O<sub>3</sub></td><td><code>k [NO<sub>2</sub>]<sup>2</sup></code> &bull; <code>k [NO][O<sub>3</sub>]</code> &bull; <code>k [NO<sub>2</sub>][O<sub>3</sub>]</code></td><td>2 or (1 + 1 = 2)</td></tr>
+          <tr><td><strong>Third (3)</strong></td><td>2 NO + O<sub>2</sub> &rarr; 2 NO<sub>2</sub> &bull; 2 FeCl<sub>3</sub> + 6 KI</td><td><code>k [NO]<sup>2</sup>[O<sub>2</sub>]</code> &bull; <code>k [FeCl<sub>3</sub>][KI]<sup>2</sup></code></td><td>2 + 1 = 3 &bull; 1 + 2 = 3</td></tr>
+          <tr><td><strong>Fractional (1.5)</strong></td><td>H<sub>2</sub> + Br<sub>2</sub> &rarr; 2 HBr &bull; CHCl<sub>3</sub> + Cl<sub>2</sub> &rarr; CCl<sub>4</sub> + HCl</td><td><code>k [H<sub>2</sub>][Br<sub>2</sub>]<sup>1/2</sup></code> &bull; <code>k [CHCl<sub>3</sub>][Cl<sub>2</sub>]<sup>1/2</sup></code></td><td>1 + 0.5 = 1.5</td></tr>
+          <tr><td><strong>Pseudo-First (1)</strong></td><td>(CH<sub>3</sub>)<sub>3</sub>C–Br + H<sub>2</sub>O<sub>(Excess)</sub> &rarr; (CH<sub>3</sub>)<sub>3</sub>C–OH + HBr</td><td><code>Rate = k [(CH<sub>3</sub>)<sub>3</sub>C–Br]</code></td><td>1 (H<sub>2</sub>O constant)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- INTERACTIVE MINI-QUIZ -->
+  <!-- =================================================================== -->
+  <section class="topic-card" id="sec-quiz">
+    <span class="section-tag">Class Dismissal Check</span>
+    <h2>Quick 6-Question FBISE Checkup Quiz</h2>
+
+    <div class="quiz-q" data-ans="2" data-exp="The rate constant k is specific to a reaction and is independent of concentration and time—its value ONLY changes when temperature changes!">
+      <h4>1. Which factor changes the value of the rate constant (<em>k</em>) for a given chemical reaction?</h4>
+      <div class="quiz-opts">
+        <button class="quiz-btn" onclick="checkQ(this, 0)">A. Increasing reactant concentration</button>
+        <button class="quiz-btn" onclick="checkQ(this, 1)">B. Elapsed reaction time</button>
+        <button class="quiz-btn" onclick="checkQ(this, 2)">C. Changing the temperature</button>
+        <button class="quiz-btn" onclick="checkQ(this, 3)">D. Decreasing reactant concentration</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="1" data-exp="Add the exponents in the experimental rate law (NOT the balanced equation coefficients 2 and 6!): 1 + 2 = 3 (Third order)!">
+      <h4>2. For <code>2 FeCl<sub>3</sub> + 6 KI &rarr; 2 FeI<sub>2</sub> + 6 KCl + I<sub>2</sub></code>, experiments show <code>Rate = k [FeCl<sub>3</sub>] [KI]<sup>2</sup></code>. What is the overall order of reaction?</h4>
+      <div class="quiz-opts">
+        <button class="quiz-btn" onclick="checkQ(this, 0)">A. 8</button>
+        <button class="quiz-btn" onclick="checkQ(this, 1)">B. 3</button>
+        <button class="quiz-btn" onclick="checkQ(this, 2)">C. 2</button>
+        <button class="quiz-btn" onclick="checkQ(this, 3)">D. 6</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="0" data-exp="Decomposition of NH₃ on heated tungsten, combination of H₂ + Cl₂ in sunlight, and enzyme-catalyzed reactions all follow zero-order kinetics!">
+      <h4>3. Which of the following is an example of a ZERO-order reaction?</h4>
+      <div class="quiz-opts">
+        <button class="quiz-btn" onclick="checkQ(this, 0)">A. Decomposition of NH<sub>3</sub> on heated tungsten</button>
+        <button class="quiz-btn" onclick="checkQ(this, 1)">B. Thermal decomposition of N<sub>2</sub>O<sub>5</sub></button>
+        <button class="quiz-btn" onclick="checkQ(this, 2)">C. Oxidation of NO by O<sub>2</sub></button>
+        <button class="quiz-btn" onclick="checkQ(this, 3)">D. Hydrolysis of (CH<sub>3</sub>)<sub>3</sub>C–Br in excess water</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="3" data-exp="Since Rate = k[A]², doubling [A] makes the rate (2)² = 4 times faster (quadruples)!">
+      <h4>4. If a reaction is second-order with respect to reactant A (<code>Rate = k [A]<sup>2</sup></code>) and the concentration [A] is doubled, the rate will:</h4>
+      <div class="quiz-opts">
+        <button class="quiz-btn" onclick="checkQ(this, 0)">A. Remain unchanged</button>
+        <button class="quiz-btn" onclick="checkQ(this, 1)">B. Be halved</button>
+        <button class="quiz-btn" onclick="checkQ(this, 2)">C. Double (2&times;)</button>
+        <button class="quiz-btn" onclick="checkQ(this, 3)">D. Quadruple (4&times;)</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="2" data-exp="For H₂ + Br₂ → 2HBr, Rate = k [H₂][Br₂]^(1/2). Adding exponents: 1 + 0.5 = 1.5 (Fractional order)!">
+      <h4>5. What is the overall order of the reaction <code>H<sub>2(g)</sub> + Br<sub>2(g)</sub> &rarr; 2 HBr<sub>(g)</sub></code> given <code>Rate = k [H<sub>2</sub>] [Br<sub>2</sub>]<sup>1/2</sup></code>?</h4>
+      <div class="quiz-opts">
+        <button class="quiz-btn" onclick="checkQ(this, 0)">A. 0.5</button>
+        <button class="quiz-btn" onclick="checkQ(this, 1)">B. 1.0</button>
+        <button class="quiz-btn" onclick="checkQ(this, 2)">C. 1.5</button>
+        <button class="quiz-btn" onclick="checkQ(this, 3)">D. 2.0</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="1" data-exp="Even though two molecules react (bimolecular), water is the solvent in vast excess so its concentration stays constant and does not enter the rate-determining step—making it Pseudo-First Order!">
+      <h4>6. Why is the hydrolysis of tert-butyl bromide <code>(CH<sub>3</sub>)<sub>3</sub>C–Br</code> with excess water classified as a PSEUDO-FIRST order reaction?</h4>
+      <div class="quiz-opts">
+        <button class="quiz-btn" onclick="checkQ(this, 0)">A. Because no water molecules react at all</button>
+        <button class="quiz-btn" onclick="checkQ(this, 1)">B. Because water is in excess, so its concentration remains constant and drops out of the rate law</button>
+        <button class="quiz-btn" onclick="checkQ(this, 2)">C. Because (CH₃)₃C–Br has a zero exponent</button>
+        <button class="quiz-btn" onclick="checkQ(this, 3)">D. Because it requires heated tungsten catalyst</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function setMode(mode, btn) {
+    document.body.classList.remove('only-lecture', 'only-notes');
+    if (mode === 'lecture') document.body.classList.add('only-lecture');
+    if (mode === 'notes') document.body.classList.add('only-notes');
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function checkQ(btn, idx) {
+    const qBox = btn.closest('.quiz-q');
+    const ans = parseInt(qBox.dataset.ans, 10);
+    const exp = qBox.dataset.exp;
+    const btns = qBox.querySelectorAll('.quiz-btn');
+    const fb = qBox.querySelector('.quiz-feedback');
+
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === ans) b.classList.add('correct');
+    });
+
+    if (idx === ans) {
+      fb.className = 'quiz-feedback show ok';
+      fb.innerHTML = '<strong>✅ Spot on!</strong> ' + exp;
+    } else {
+      btn.classList.add('wrong');
+      fb.className = 'quiz-feedback show no';
+      fb.innerHTML = '<strong>❌ Watch out!</strong> ' + exp;
+    }
+  }
+</script>
+
+</body>
+</html>
